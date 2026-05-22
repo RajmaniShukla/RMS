@@ -1,71 +1,77 @@
 import { projects } from "@/app/data";
-import { SectionWrapper, Card, TechBadge } from "@/app/components/ui";
+import { SectionWrapper, TechBadge } from "@/app/components/ui";
 
 export default function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
   return (
-    <SectionWrapper id="projects" title="Projects & Systems">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {projects.map((project, index) => (
-          <Card
-            key={project.id}
-            className="group card-lift flex flex-col h-full"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            {/* Project icon/number */}
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl mb-4 group-hover:scale-110 transition-transform">
-              {String(index + 1).padStart(2, '0')}
-            </div>
-            
-            <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              {project.title}
-            </h3>
-            
-            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base mb-4 leading-relaxed flex-grow">
-              {project.description}
-            </p>
-            
-            <div className="flex flex-wrap gap-2 mt-auto">
-              {project.technologies.slice(0, 4).map((tech) => (
-                <TechBadge key={tech} name={tech} />
-              ))}
-              {project.technologies.length > 4 && (
-                <span className="px-2 py-1 text-xs font-medium text-gray-500 dark:text-gray-500">
-                  +{project.technologies.length - 4} more
-                </span>
+    <SectionWrapper id="projects" title="Projects & Systems" subtitle="Things I've built that actually run in production">
+      {/* Featured projects */}
+      {featured.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          {featured.map((project) => (
+            <div key={project.id} className="glow-card card-base p-5 sm:p-6 flex flex-col h-full relative overflow-hidden">
+              <div className="absolute top-0 right-0 px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-bl-xl">
+                Featured
+              </div>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white font-bold text-lg mb-4">
+                ★
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mb-2">{project.title}</h3>
+              <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed mb-4 flex-grow">{project.description}</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.technologies.map((tech: string) => <TechBadge key={tech} name={tech} variant="accent" />)}
+              </div>
+              {(project.link || project.github) && (
+                <div className="flex gap-4 pt-4 border-t border-[var(--border)]">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-500 hover:text-indigo-400 transition-colors">
+                      GitHub <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    </a>
+                  )}
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-500 hover:text-emerald-400 transition-colors">
+                      Live Demo <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </a>
+                  )}
+                </div>
               )}
             </div>
-            
+          ))}
+        </div>
+      )}
+
+      {/* Rest of projects */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {rest.map((project, index) => (
+          <div key={project.id} className="glow-card card-base p-5 flex flex-col h-full">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white font-bold text-sm mb-4">
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mb-2">{project.title}</h3>
+            <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4 flex-grow">{project.description}</p>
+            <div className="flex flex-wrap gap-1.5 mt-auto">
+              {project.technologies.slice(0, 4).map((tech: string) => <TechBadge key={tech} name={tech} />)}
+              {project.technologies.length > 4 && (
+                <span className="px-2 py-1 text-xs text-[var(--text-muted)]">+{project.technologies.length - 4}</span>
+              )}
+            </div>
             {(project.link || project.github) && (
-              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800/50 flex flex-wrap gap-4">
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium transition-colors"
-                  >
-                    View Project
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
-                )}
+              <div className="mt-4 pt-4 border-t border-[var(--border)] flex gap-4">
                 {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition-colors"
-                  >
-                    GitHub
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer"
+                    className="text-sm text-indigo-500 hover:text-indigo-400 font-medium transition-colors">GitHub →</a>
+                )}
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noopener noreferrer"
+                    className="text-sm text-emerald-500 hover:text-emerald-400 font-medium transition-colors">Demo →</a>
                 )}
               </div>
             )}
-          </Card>
+          </div>
         ))}
       </div>
     </SectionWrapper>

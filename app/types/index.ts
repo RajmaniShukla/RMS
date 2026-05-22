@@ -43,6 +43,7 @@ export interface Project {
   link?: string;
   github?: string;
   image?: string;
+  featured?: boolean;
 }
 
 export interface Skill {

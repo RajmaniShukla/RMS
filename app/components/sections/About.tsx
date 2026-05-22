@@ -1,73 +1,51 @@
+"use client";
 import { personalInfo, contactDetails } from "@/app/data";
 import { SectionWrapper } from "@/app/components/ui";
 
 export default function About() {
   return (
-    <SectionWrapper id="about" title="About Me">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-        {/* Main about text */}
-        <div className="lg:col-span-2">
-          <p className="text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed whitespace-pre-line">
-            {personalInfo.about}
+    <SectionWrapper id="about" title="About Me" subtitle="The person behind the code">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 space-y-5">
+          <p className="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed">
+            I&apos;m a <span className="text-indigo-500 font-semibold">Tech Lead</span> who lives at the intersection of infrastructure and AI — the part where systems either hold up under pressure or fall apart at 3 AM.
+          </p>
+          <p className="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed">
+            I&apos;ve built ML pipelines at <span className="font-semibold text-[var(--text-primary)]">Wasserstoff</span> that cut processing time by 40%, led cloud infrastructure for a <span className="font-semibold text-[var(--text-primary)]">US-based AI startup (ShelfEx)</span>, and competed at <span className="font-semibold text-[var(--text-primary)]">IIT Guwahati</span> as a hackathon runner-up. GATE 2020 qualified. IIIT Hyderabad alumnus.
+          </p>
+          <p className="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed">
+            I&apos;m most useful when there&apos;s a hard scaling challenge, no playbook yet, and the team needs someone who can go from architecture whiteboard to working CI/CD pipeline without losing the plot.
           </p>
         </div>
-        
-        {/* Quick info card */}
-        <div className="lg:col-span-1">
-          <div className="bg-gray-50 dark:bg-gray-900/50 rounded-2xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800/50">
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">
-              Quick Info
-            </h3>
-            
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-                  <span className="text-lg">📍</span>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider">Location</p>
-                  <p className="text-sm sm:text-base text-gray-900 dark:text-white font-medium">
-                    {contactDetails?.location || "India"}
-                  </p>
-                </div>
+
+        <div className="card-base p-5 sm:p-6 space-y-4">
+          <h3 className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-widest mb-4">Quick Info</h3>
+
+          {[
+            { icon: "📍", label: "Location", value: contactDetails?.location || "India" },
+            { icon: "💼", label: "Status", value: "Available for work", isStatus: true },
+            { icon: "🎓", label: "Education", value: "IIIT Hyderabad" },
+            { icon: "🏆", label: "Achievement", value: "GATE 2020 Qualified" },
+          ].map((item) => (
+            <div key={item.label} className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center flex-shrink-0 text-base">
+                {item.icon}
               </div>
-              
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
-                  <span className="text-lg">📧</span>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider">Email</p>
-                  <a 
-                    href={`mailto:${personalInfo.email}`}
-                    className="text-sm text-blue-600 dark:text-blue-400 font-medium hover:underline break-all block"
-                  >
-                    {personalInfo.email}
-                  </a>
-                  {personalInfo.alumniEmail && (
-                    <a 
-                      href={`mailto:${personalInfo.alumniEmail}`}
-                      className="text-xs text-blue-600 dark:text-blue-400 hover:underline break-all block mt-1"
-                    >
-                      {personalInfo.alumniEmail}
-                    </a>
-                  )}
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
-                  <span className="text-lg">💼</span>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider">Status</p>
-                  <p className="text-sm sm:text-base text-gray-900 dark:text-white font-medium flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-green-500"></span>
-                    Available for work
-                  </p>
-                </div>
+              <div>
+                <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider">{item.label}</p>
+                <p className="text-sm font-medium text-[var(--text-primary)] flex items-center gap-1.5">
+                  {item.isStatus && <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />}
+                  {item.value}
+                </p>
               </div>
             </div>
+          ))}
+
+          <div className="pt-2 border-t border-[var(--border)]">
+            <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider mb-2">Contact</p>
+            <a href={`mailto:${personalInfo.email}`} className="text-sm text-indigo-500 hover:text-indigo-400 break-all transition-colors">
+              {personalInfo.email}
+            </a>
           </div>
         </div>
       </div>
